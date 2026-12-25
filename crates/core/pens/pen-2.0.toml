@@ -1,0 +1,40 @@
+# Albi pen 2.0, firmware ZC-p20115V01,20240530V023.
+# File values are byte offsets in updatea.chp.
+# Code values are word addresses: file offset = (address - 0x400000) * 2.
+
+id = "pen-2.0"
+generation = "2.0"
+connector = "USB-C"
+version = "ZC-p20115V01,20240530V023"
+url = "https://www.kouzelnecteni.cz/file/edee/2024/aktualizace-tuzka-2/updatea.chp"
+size = 3675664
+sha256 = "38d8ec1d26731987e92ce0d80b3d986e7ef15305535447b79658a2ee4f2920c5"
+start_loudness = 4
+
+[file]
+icon_key = 0x2DCA00
+icon_table = 0x2ECA00
+button_table = 0x30CA00
+settings = 0x30CC00
+system_sounds = 0x30CE00
+
+[buttons]
+power = 0
+plus = 1
+minus = 2
+repeat = 3
+
+[code]
+pram_start = 0x407233
+pram_end = 0x40A308
+new_code = 0x42A100
+tap_call = 0x40FDFB
+tap_function = 0x40ED07
+idle_call = 0x40F702
+sequence_flags = 0x4282D6
+is_playing = 0x006FE5
+book_pointer = 0x3D6A
+repeat_flag = 0x3DA6
+clock = 0x3DCC
+# Written one time at startup and never read by the original code.
+unused_word = 0x3E00

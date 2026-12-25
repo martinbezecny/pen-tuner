@@ -1,0 +1,251 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: cs\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "Turn off the plus button"
+msgstr "Vypnout tlačítko plus"
+
+msgid "Turn off the minus button"
+msgstr "Vypnout tlačítko minus"
+
+msgid "Turn off the repeat button"
+msgstr "Vypnout tlačítko opakování"
+
+msgid "Turn off the music function of the power button"
+msgstr "Vypnout přehrávání hudby tlačítkem zapnutí"
+
+msgid "The child cannot turn the pen off"
+msgstr "Dítě nemůže tužku vypnout"
+
+msgid "Turn off Bluetooth pairing"
+msgstr "Vypnout párování Bluetooth"
+
+msgid "One recording at a time"
+msgstr "Vždy jen jedna nahrávka"
+
+msgid "Turn off quizzes"
+msgstr "Vypnout kvízy"
+
+msgid "Lock the loudness"
+msgstr "Uzamknout hlasitost"
+
+msgid "No goodbye sound"
+msgstr "Bez zvuku na rozloučenou"
+
+msgid "No reminder when the pen is idle"
+msgstr "Bez připomínky, když tužka leží"
+
+msgid "Pen 2.0"
+msgstr "Tužka 2.0"
+
+msgid "Pen 1.0"
+msgstr "Tužka 1.0"
+
+msgid "Put the original pen software back"
+msgstr "Vrátit původní software tužky"
+
+msgid "Loudness when the pen turns on"
+msgstr "Hlasitost po zapnutí"
+
+msgid "The pen always plays at this level. Plus, minus, and the loudness icons in books do nothing."
+msgstr "Tužka hraje vždy stejně nahlas. Plus, minus a ikony hlasitosti v knihách nic nedělají."
+
+msgid "Allow a new tap before the recording ends"
+msgstr "Povolit další ťuknutí před koncem nahrávky"
+
+msgid "Useful for long stories. Without this, the child must wait for the end."
+msgstr "Hodí se u dlouhých příběhů. Bez této volby musí dítě počkat na konec."
+
+msgid "After"
+msgstr "Po"
+
+msgid "Seconds before a new tap works"
+msgstr "Počet sekund, než zabere další ťuknutí"
+
+msgid "seconds"
+msgstr "sekundách"
+
+msgid "Nothing. The pen works as Albi made it."
+msgstr "Nic. Tužka funguje jako od výrobce."
+
+msgid "One recording at a time, new tap after {} s"
+msgstr "Vždy jen jedna nahrávka, další ťuknutí po {} s"
+
+msgid "One recording at a time, until its end"
+msgstr "Vždy jen jedna nahrávka, až do konce"
+
+msgid "Loudness {}"
+msgstr "Hlasitost {}"
+
+msgid "Pen connected"
+msgstr "Tužka je připojená"
+
+msgid "Pen found"
+msgstr "Tužka nalezena"
+
+msgid "No pen connected"
+msgstr "Tužka není připojená"
+
+msgid "{0} books, {1} GB free"
+msgstr "Knihy: {0}, volné místo: {1} GB"
+
+msgid "The computer has not opened it yet."
+msgstr "Počítač ji zatím neotevřel."
+
+msgid "Connect it with a USB cable."
+msgstr "Připojte ji kabelem USB."
+
+msgid "Open the pen"
+msgstr "Otevřít tužku"
+
+msgid "Buttons"
+msgstr "Tlačítka"
+
+msgid "The locked loudness already turns it off."
+msgstr "Vypíná ho už uzamčená hlasitost."
+
+msgid "Short and long press do nothing."
+msgstr "Krátký ani dlouhý stisk nic neudělá."
+
+msgid "Otherwise it plays the last recording again."
+msgstr "Jinak znovu přehraje poslední nahrávku."
+
+msgid "A short press no longer starts or stops MP3 files."
+msgstr "Krátký stisk už nespustí ani nezastaví soubory MP3."
+
+msgid "A long press does nothing. The pen still turns itself off when nobody uses it."
+msgstr "Dlouhý stisk nic neudělá. Nepoužívaná tužka se dál vypíná sama."
+
+msgid "A long press of the repeat button no longer looks for headphones."
+msgstr "Dlouhý stisk tlačítka opakování už nehledá sluchátka."
+
+msgid "Listening"
+msgstr "Poslech"
+
+msgid "While a recording plays, the pen ignores taps on other pictures. The Stop icon and the start of a book still work."
+msgstr "Během nahrávky tužka nereaguje na ťuknutí na jiné obrázky. Ikona Stop a začátek knihy fungují dál."
+
+msgid "The quiz icons in books do nothing."
+msgstr "Ikony kvízů v knihách nic nedělají."
+
+msgid "Loudness"
+msgstr "Hlasitost"
+
+msgid "Sounds of the pen"
+msgstr "Zvuky tužky"
+
+msgid "The pen turns off silently."
+msgstr "Tužka se vypne potichu."
+
+msgid "The pen does not call for attention after 2 minutes."
+msgstr "Tužka se po 2 minutách nepřipomíná."
+
+msgid "Install on the pen"
+msgstr "Nahrát do tužky"
+
+msgid "It looks like a pencil. The socket is USB‑C."
+msgstr "Vypadá jako tužka na psaní. Má konektor USB‑C."
+
+msgid "It has a smiling face. The socket is micro USB. Made in 2018 or later."
+msgstr "Má usměvavý obličej a konektor micro USB. Vyrobena v roce 2018 nebo později."
+
+msgid "All settings"
+msgstr "Všechna nastavení"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Please wait"
+msgstr "Počkejte prosím"
+
+msgid "Now unplug the pen and turn it on"
+msgstr "Teď tužku odpojte a zapněte"
+
+msgid "The original software is back"
+msgstr "Původní software je zpět"
+
+msgid "The pen is ready"
+msgstr "Tužka je připravená"
+
+msgid "The pen has not installed the software yet"
+msgstr "Tužka si software zatím nenainstalovala"
+
+msgid "The software is not on the pen"
+msgstr "Software není v tužce"
+
+msgid "The original software could not be downloaded from Albi. Check the internet connection."
+msgstr "Původní software se nepodařilo stáhnout od Albi. Zkontrolujte připojení k internetu."
+
+msgid "Albi published a different software version. Pen Tuner needs an update before it can change it."
+msgstr "Albi vydalo jinou verzi softwaru. Pen Tuner se na ni musí nejdřív aktualizovat."
+
+msgid "The pen is full. It needs 5 MB of free space."
+msgstr "Tužka je plná. Potřebuje 5 MB volného místa."
+
+msgid "The copy on the pen was damaged, so Pen Tuner removed it. Try another cable or socket."
+msgstr "Kopie v tužce byla poškozená, proto ji Pen Tuner smazal. Zkuste jiný kabel nebo konektor."
+
+msgid "The pen is no longer connected."
+msgstr "Tužka už není připojená."
+
+msgid "Something unexpected happened. The pen still works as before."
+msgstr "Stalo se něco neočekávaného. Tužka funguje jako dřív."
+
+msgid "Charge the pen. Then unplug it, turn it on, and listen for the message about the update."
+msgstr "Nabijte tužku. Pak ji odpojte, zapněte a poslouchejte, zda ohlásí aktualizaci."
+
+msgid "Copy the new software to the pen"
+msgstr "Kopírování nového softwaru do tužky"
+
+msgid "The new software is on the pen"
+msgstr "Nový software je v tužce"
+
+msgid "Do not unplug the pen."
+msgstr "Neodpojujte tužku."
+
+msgid "Copied and checked. The pen has not used it yet."
+msgstr "Zkopírováno a zkontrolováno. Tužka ho ještě nepoužila."
+
+msgid "Unplug the cable, then press the power button"
+msgstr "Odpojte kabel a stiskněte tlačítko zapnutí"
+
+msgid "First use \"Safely remove\" on the computer. The pen then says that an update is in progress. Wait about 25 seconds. Do not turn it off."
+msgstr "Nejdřív v počítači zvolte „Bezpečně odebrat“. Tužka pak ohlásí, že probíhá aktualizace. Počkejte asi 25 sekund. Nevypínejte ji."
+
+msgid "The pen says that an update is in progress. Wait about 25 seconds. Do not turn it off."
+msgstr "Tužka ohlásí, že probíhá aktualizace. Počkejte asi 25 sekund. Nevypínejte ji."
+
+msgid "Connect the pen again"
+msgstr "Tužku znovu připojte"
+
+msgid "Pen Tuner checks that the update is finished."
+msgstr "Pen Tuner zkontroluje, že aktualizace proběhla."
+
+msgid "The pen works as Albi made it."
+msgstr "Tužka funguje jako od výrobce."
+
+msgid "The pen finished the update. Unplug it and try it with a book."
+msgstr "Tužka dokončila aktualizaci. Odpojte ji a vyzkoušejte ji s knihou."
+
+msgid "Try again"
+msgstr "Zkusit znovu"
+
+msgid "Pen Tuner changes how an Albi pen reacts, for children who need it. It is a private project. Albi did not make it and does not support it."
+msgstr "Pen Tuner mění chování tužky Albi pro děti, které to potřebují. Je to soukromý projekt. Albi ho nevytvořilo a neposkytuje k němu podporu."
+
+msgid "You use it at your own risk. A changed pen can lose its warranty. If the pen loses power during an update, it can stop working."
+msgstr "Používáte ho na vlastní riziko. Upravená tužka může ztratit záruku. Pokud tužce během aktualizace dojde energie, může přestat fungovat."
+
+msgid "Licence: Mozilla Public License 2.0. Thanks to the authors of the albituzka and albi-tuzka-patch projects."
+msgstr "Licence: Mozilla Public License 2.0. Děkujeme autorům projektů albituzka a albi-tuzka-patch."
+
+msgid "About"
+msgstr "O programu"
+
+msgid "{n} change"
+msgid_plural "{n} changes"
+msgstr[0] "{n} změna"
+msgstr[1] "{n} změny"
+msgstr[2] "{n} změn"

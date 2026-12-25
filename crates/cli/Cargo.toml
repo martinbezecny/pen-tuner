@@ -1,0 +1,11 @@
+[package]
+name = "pen-tuner-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+pen-tuner-core = { path = "../core" }
+toml = "1"

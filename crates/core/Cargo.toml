@@ -1,0 +1,28 @@
+[package]
+name = "pen-tuner-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.11"
+sysinfo = { version = "0.38", default-features = false, features = ["disk"] }
+thiserror = "2"
+toml = "1"
+ureq = "3"
+
+[dev-dependencies]
+md-5 = "0.11"
+tempfile = "3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Ioctl",
+] }

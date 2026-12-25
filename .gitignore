@@ -1,0 +1,12 @@
+/target
+/dist
+# Albi's firmware and anything made from it. Never publish these files.
+/firmware
+*.chp
+*.CHP
+# Local working notes
+/ANALYSIS.md
+/HANDOFF.md
+/QUESTIONS.md
+/mockups
+/.claude

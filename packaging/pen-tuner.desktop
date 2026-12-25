@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pen Tuner
+Comment=Change how an Albi talking pen reacts
+Comment[cs]=Změna chování mluvící tužky Albi
+Exec=pen-tuner
+Icon=pen-tuner
+Categories=Utility;Accessibility;

@@ -1,0 +1,648 @@
+import { AboutSlint, ScrollView } from "std-widgets.slint";
+import { Button, Check, Choice, Link, Slider, Stepper, Theme } from "parts.slint";
+
+export struct Choices {
+    plus-off: bool,
+    minus-off: bool,
+    repeat-off: bool,
+    music-off: bool,
+    power-off-blocked: bool,
+    bluetooth-off: bool,
+    tap-lock: bool,
+    tap-limit: bool,
+    tap-seconds: int,
+    quizzes-off: bool,
+    loudness: int,
+    loudness-locked: bool,
+    goodbye-off: bool,
+    reminder-off: bool,
+}
+
+export enum Page { settings, install, about }
+export enum PenState { missing, closed, ready }
+export enum Phase { working, copied, done, not-installed, failed }
+export enum Problem { offline, new-firmware, no-space, bad-copy, no-pen, other }
+
+export global App {
+    in-out property <Page> page: Page.settings;
+    in-out property <Choices> c;
+    in-out property <bool> usb-c: true;
+    in property <int> original-loudness: 4;
+
+    in property <PenState> pen: PenState.missing;
+    in property <int> books;
+    in property <string> free;
+    in property <string> pen-error;
+
+    in property <Phase> phase;
+    in property <Problem> problem;
+    in property <string> problem-detail;
+    in property <bool> ejected: true;
+    in property <bool> restoring;
+
+    in property <bool> czech;
+    in property <string> version;
+
+    callback install(bool);
+    callback open-pen();
+    callback switch-language();
+    callback edited();
+
+    public pure function plus-off() -> bool { c.plus-off || c.loudness-locked }
+    public pure function minus-off() -> bool { c.minus-off || c.loudness-locked }
+    public pure function bluetooth-off() -> bool { usb-c && c.bluetooth-off }
+    public pure function one(on: bool) -> int { on ? 1 : 0 }
+    public pure function changes() -> int {
+        one(c.plus-off) + one(c.minus-off) + one(c.repeat-off) + one(c.music-off)
+        + one(c.power-off-blocked) + one(bluetooth-off()) + one(c.tap-lock) + one(c.quizzes-off)
+        + one(c.loudness != original-loudness) + one(c.loudness-locked)
+        + one(c.goodbye-off) + one(c.reminder-off)
+    }
+    property <Page> before-about;
+    public function show-about() {
+        if (page != Page.about) {
+            before-about = page;
+            page = Page.about;
+        }
+    }
+    public function close-about() {
+        page = before-about;
+    }
+    public function back-to-settings() {
+        page = Page.settings;
+    }
+}
+
+global Words {
+    out property <string> plus: @tr("Turn off the plus button");
+    out property <string> minus: @tr("Turn off the minus button");
+    out property <string> repeat: @tr("Turn off the repeat button");
+    out property <string> music: @tr("Turn off the music function of the power button");
+    out property <string> power: @tr("The child cannot turn the pen off");
+    out property <string> bluetooth: @tr("Turn off Bluetooth pairing");
+    out property <string> lock: @tr("One recording at a time");
+    out property <string> quizzes: @tr("Turn off quizzes");
+    out property <string> loud-lock: @tr("Lock the loudness");
+    out property <string> goodbye: @tr("No goodbye sound");
+    out property <string> reminder: @tr("No reminder when the pen is idle");
+    out property <string> usb-c: @tr("Pen 2.0");
+    out property <string> usb-c-detail: @tr("It looks like a pencil. The socket is USB‑C.");
+    out property <string> micro: @tr("Pen 1.0");
+    out property <string> micro-detail: @tr("It has a smiling face. The socket is micro USB. Made in 2018 or later.");
+    out property <image> picture: App.usb-c ? @image-url("pen-2.0.svg") : @image-url("pen-1.0.svg");
+    out property <string> restore: @tr("Put the original pen software back");
+}
+
+component Heading inherits Text {
+    color: Theme.ink;
+    font-size: 28px;
+    font-weight: 700;
+    wrap: word-wrap;
+}
+
+component Group inherits VerticalLayout {
+    in property <string> title;
+    padding-top: 14px;
+    Text {
+        text: root.title;
+        color: Theme.main;
+        font-size: 18px;
+        font-weight: 700;
+    }
+    Rectangle { height: 5px; }
+    Rectangle { height: 1px; background: Theme.line; }
+    @children
+}
+
+component Line inherits Rectangle {
+    height: 1px;
+    background: Theme.line;
+}
+
+component LoudnessSlider inherits HorizontalLayout {
+    spacing: 14px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    Text {
+        text: @tr("Loudness when the pen turns on");
+        color: Theme.ink;
+        font-size: 16px;
+        font-weight: 600;
+        vertical-alignment: center;
+    }
+    Slider {
+        value: App.c.loudness;
+        label: @tr("Loudness when the pen turns on");
+        changed(value) => { App.c.loudness = value; App.edited(); }
+    }
+    Text {
+        text: App.c.loudness;
+        color: Theme.ink;
+        width: 28px;
+        font-size: 18px;
+        font-weight: 700;
+        horizontal-alignment: right;
+        vertical-alignment: center;
+    }
+}
+
+component LoudnessLock inherits Check {
+    title: Words.loud-lock;
+    detail: @tr("The pen always plays at this level. Plus, minus, and the loudness icons in books do nothing.");
+    checked: App.c.loudness-locked;
+    toggled(on) => { App.c.loudness-locked = on; App.edited(); }
+}
+
+component TapTime inherits VerticalLayout {
+    in property <length> indent: 40px;
+    padding-left: indent;
+    padding-bottom: 6px;
+    Check {
+        title: @tr("Allow a new tap before the recording ends");
+        detail: @tr("Useful for long stories. Without this, the child must wait for the end.");
+        checked: App.c.tap-limit;
+        toggled(on) => { App.c.tap-limit = on; App.edited(); }
+    }
+    if App.c.tap-limit: HorizontalLayout {
+        padding-left: 40px;
+        spacing: 12px;
+        alignment: start;
+        Text { text: @tr("After"); color: Theme.ink; font-size: 16px; vertical-alignment: center; }
+        Stepper {
+            value: App.c.tap-seconds;
+            label: @tr("Seconds before a new tap works");
+            changed(value) => { App.c.tap-seconds = value; App.edited(); }
+        }
+        Text { text: @tr("seconds"); color: Theme.ink; font-size: 16px; vertical-alignment: center; }
+    }
+}
+
+component Bullet inherits HorizontalLayout {
+    in property <string> text;
+    spacing: 8px;
+    Text { text: "\u{2022}"; color: Theme.ink; font-size: 15px; }
+    Text { text: root.text; color: Theme.ink; font-size: 15px; wrap: word-wrap; horizontal-stretch: 1; }
+}
+
+component ChangeList inherits VerticalLayout {
+    spacing: 3px;
+    alignment: start;
+    if App.changes() == 0: Text {
+        text: @tr("Nothing. The pen works as Albi made it.");
+        color: Theme.soft;
+        font-size: 15px;
+        wrap: word-wrap;
+    }
+    if App.c.plus-off: Bullet { text: Words.plus; }
+    if App.c.minus-off: Bullet { text: Words.minus; }
+    if App.c.repeat-off: Bullet { text: Words.repeat; }
+    if App.c.music-off: Bullet { text: Words.music; }
+    if App.c.power-off-blocked: Bullet { text: Words.power; }
+    if App.bluetooth-off(): Bullet { text: Words.bluetooth; }
+    if App.c.tap-lock: Bullet {
+        text: App.c.tap-limit
+            ? @tr("One recording at a time, new tap after {} s", App.c.tap-seconds)
+            : @tr("One recording at a time, until its end");
+    }
+    if App.c.quizzes-off: Bullet { text: Words.quizzes; }
+    if App.c.loudness != App.original-loudness: Bullet { text: @tr("Loudness {}", App.c.loudness); }
+    if App.c.loudness-locked: Bullet { text: Words.loud-lock; }
+    if App.c.goodbye-off: Bullet { text: Words.goodbye; }
+    if App.c.reminder-off: Bullet { text: Words.reminder; }
+}
+
+component PenStatus inherits VerticalLayout {
+    spacing: 4px;
+    Text {
+        text: App.pen == PenState.ready ? @tr("Pen connected")
+            : App.pen == PenState.closed ? @tr("Pen found")
+            : @tr("No pen connected");
+        color: Theme.ink;
+        font-size: 16px;
+        font-weight: 700;
+        wrap: word-wrap;
+    }
+    Text {
+        text: App.pen == PenState.ready ? @tr("{0} books, {1} GB free", App.books, App.free)
+            : App.pen == PenState.closed ? @tr("The computer has not opened it yet.")
+            : @tr("Connect it with a USB cable.");
+        color: Theme.soft;
+        font-size: 14.5px;
+        wrap: word-wrap;
+    }
+    if App.pen == PenState.closed: Button {
+        text: @tr("Open the pen");
+        font-size: 15px;
+        min-height: 38px;
+        clicked => { App.open-pen(); }
+    }
+    if App.pen-error != "": Text {
+        text: App.pen-error;
+        color: Theme.note-ink;
+        font-size: 13px;
+        wrap: word-wrap;
+    }
+}
+
+component PenChoice inherits VerticalLayout {
+    spacing: 6px;
+    Choice {
+        picture: @image-url("pen-2.0.svg");
+        title: Words.usb-c;
+        detail: Words.usb-c-detail;
+        selected: App.usb-c;
+        clicked => { App.usb-c = true; App.edited(); }
+    }
+    Choice {
+        picture: @image-url("pen-1.0.svg");
+        title: Words.micro;
+        detail: Words.micro-detail;
+        selected: !App.usb-c;
+        clicked => { App.usb-c = false; App.edited(); }
+    }
+}
+
+component SettingsPage inherits HorizontalLayout {
+    ScrollView {
+        horizontal-stretch: 1;
+        VerticalLayout {
+            padding: 30px;
+            padding-top: 22px;
+            alignment: start;
+            Group {
+                title: @tr("Buttons");
+                Check {
+                    title: Words.plus;
+                    detail: App.c.loudness-locked ? @tr("The locked loudness already turns it off.") : @tr("Short and long press do nothing.");
+                    checked: App.plus-off();
+                    enabled: !App.c.loudness-locked;
+                    toggled(on) => { App.c.plus-off = on; App.edited(); }
+                }
+                Line { }
+                Check {
+                    title: Words.minus;
+                    detail: App.c.loudness-locked ? @tr("The locked loudness already turns it off.") : @tr("Short and long press do nothing.");
+                    checked: App.minus-off();
+                    enabled: !App.c.loudness-locked;
+                    toggled(on) => { App.c.minus-off = on; App.edited(); }
+                }
+                Line { }
+                Check {
+                    title: Words.repeat;
+                    detail: @tr("Otherwise it plays the last recording again.");
+                    checked: App.c.repeat-off;
+                    toggled(on) => { App.c.repeat-off = on; App.edited(); }
+                }
+                Line { }
+                Check {
+                    title: Words.music;
+                    detail: @tr("A short press no longer starts or stops MP3 files.");
+                    checked: App.c.music-off;
+                    toggled(on) => { App.c.music-off = on; App.edited(); }
+                }
+                Line { }
+                Check {
+                    title: Words.power;
+                    detail: @tr("A long press does nothing. The pen still turns itself off when nobody uses it.");
+                    checked: App.c.power-off-blocked;
+                    toggled(on) => { App.c.power-off-blocked = on; App.edited(); }
+                }
+                if App.usb-c: Line { }
+                if App.usb-c: Check {
+                    title: Words.bluetooth;
+                    detail: @tr("A long press of the repeat button no longer looks for headphones.");
+                    checked: App.c.bluetooth-off;
+                    toggled(on) => { App.c.bluetooth-off = on; App.edited(); }
+                }
+            }
+            Group {
+                title: @tr("Listening");
+                Check {
+                    title: Words.lock;
+                    detail: @tr("While a recording plays, the pen ignores taps on other pictures. The Stop icon and the start of a book still work.");
+                    checked: App.c.tap-lock;
+                    toggled(on) => { App.c.tap-lock = on; App.edited(); }
+                }
+                if App.c.tap-lock: TapTime { }
+                Line { }
+                Check {
+                    title: Words.quizzes;
+                    detail: @tr("The quiz icons in books do nothing.");
+                    checked: App.c.quizzes-off;
+                    toggled(on) => { App.c.quizzes-off = on; App.edited(); }
+                }
+            }
+            Group {
+                title: @tr("Loudness");
+                LoudnessSlider { }
+                Line { }
+                LoudnessLock { }
+            }
+            Group {
+                title: @tr("Sounds of the pen");
+                Check {
+                    title: Words.goodbye;
+                    detail: @tr("The pen turns off silently.");
+                    checked: App.c.goodbye-off;
+                    toggled(on) => { App.c.goodbye-off = on; App.edited(); }
+                }
+                Line { }
+                Check {
+                    title: Words.reminder;
+                    detail: @tr("The pen does not call for attention after 2 minutes.");
+                    checked: App.c.reminder-off;
+                    toggled(on) => { App.c.reminder-off = on; App.edited(); }
+                }
+            }
+        }
+    }
+    Rectangle {
+        width: 330px;
+        background: Theme.panel;
+        VerticalLayout {
+            padding: 22px;
+            spacing: 14px;
+            ScrollView {
+                vertical-stretch: 1;
+                min-height: 100px;
+                VerticalLayout {
+                    alignment: start;
+                    spacing: 14px;
+                    padding: 4px;
+                    padding-right: 14px;
+                    PenStatus { }
+                    PenChoice { }
+                    Text {
+                        text: @tr("{n} change" | "{n} changes" % App.changes());
+                        color: Theme.ink;
+                        font-size: 18px;
+                        font-weight: 700;
+                    }
+                    ChangeList { }
+                }
+            }
+            Button {
+                text: @tr("Install on the pen");
+                primary: true;
+                font-size: 19px;
+                min-height: 56px;
+                enabled: App.pen == PenState.ready;
+                clicked => { App.install(false); }
+            }
+            Link {
+                text: Words.restore;
+                enabled: App.pen == PenState.ready;
+                clicked => { App.install(true); }
+            }
+        }
+    }
+}
+
+component InstallTitle inherits Text {
+    color: Theme.ink;
+    font-size: 32px;
+    font-weight: 700;
+    wrap: word-wrap;
+}
+
+// Centered content that scrolls when the window is low.
+component Middle inherits ScrollView {
+    vertical-stretch: 1;
+    min-height: 100px;
+    VerticalLayout {
+        alignment: center;
+        padding: 4px;
+        padding-right: 14px;
+        spacing: 22px;
+        @children
+    }
+}
+
+component Task inherits Rectangle {
+    in property <string> title;
+    in property <string> detail;
+    in property <bool> now;
+    in property <bool> finished;
+    background: #ffffff;
+    border-radius: 10px;
+    border-width: now ? 4px : 0px;
+    border-color: Theme.main;
+    HorizontalLayout {
+        padding: 16px;
+        padding-left: 20px;
+        spacing: 14px;
+        Text {
+            text: root.finished ? "\u{2713}" : root.now ? "\u{25B6}" : "";
+            color: Theme.main;
+            font-size: 20px;
+            width: 22px;
+            vertical-alignment: center;
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            Text { text: root.title; color: Theme.ink; font-size: 18px; font-weight: root.now ? 700 : 500; wrap: word-wrap; }
+            Text { text: root.detail; color: Theme.soft; font-size: 15px; wrap: word-wrap; }
+        }
+    }
+}
+
+component InstallPage inherits Rectangle {
+    background: Theme.panel;
+    property <bool> over: App.phase == Phase.done || App.phase == Phase.failed || App.phase == Phase.not-installed;
+    VerticalLayout {
+        padding: 30px;
+        padding-left: 56px;
+        padding-right: 56px;
+        spacing: 26px;
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 40px;
+            Image {
+                source: Words.picture;
+                width: 170px;
+                image-fit: contain;
+            }
+            Middle {
+                horizontal-stretch: 1;
+                InstallTitle {
+                    text: App.phase == Phase.working ? @tr("Please wait")
+                        : App.phase == Phase.copied ? @tr("Now unplug the pen and turn it on")
+                        : App.phase == Phase.done ? (App.restoring ? @tr("The original software is back") : @tr("The pen is ready"))
+                        : App.phase == Phase.not-installed ? @tr("The pen has not installed the software yet")
+                        : @tr("The software is not on the pen");
+                }
+                if App.phase == Phase.failed: Text {
+                    text: App.problem == Problem.offline ? @tr("The original software could not be downloaded from Albi. Check the internet connection.")
+                        : App.problem == Problem.new-firmware ? @tr("Albi published a different software version. Pen Tuner needs an update before it can change it.")
+                        : App.problem == Problem.no-space ? @tr("The pen is full. It needs 5 MB of free space.")
+                        : App.problem == Problem.bad-copy ? @tr("The copy on the pen was damaged, so Pen Tuner removed it. Try another cable or socket.")
+                        : App.problem == Problem.no-pen ? @tr("The pen is no longer connected.")
+                        : @tr("Something unexpected happened. The pen still works as before.");
+                    color: Theme.ink;
+                    font-size: 18px;
+                    wrap: word-wrap;
+                }
+                if App.phase == Phase.failed && App.problem-detail != "": Text {
+                    text: App.problem-detail;
+                    color: Theme.soft;
+                    font-size: 14px;
+                    wrap: word-wrap;
+                }
+                if App.phase == Phase.not-installed: Text {
+                    text: @tr("Charge the pen. Then unplug it, turn it on, and listen for the message about the update.");
+                    color: Theme.ink;
+                    font-size: 18px;
+                    wrap: word-wrap;
+                }
+                if !root.over: VerticalLayout {
+                    spacing: 14px;
+                    Task {
+                        title: App.phase == Phase.working ? @tr("Copy the new software to the pen") : @tr("The new software is on the pen");
+                        detail: App.phase == Phase.working ? @tr("Do not unplug the pen.") : @tr("Copied and checked. The pen has not used it yet.");
+                        now: App.phase == Phase.working;
+                        finished: App.phase != Phase.working;
+                    }
+                    Task {
+                        title: @tr("Unplug the cable, then press the power button");
+                        detail: !App.ejected
+                            ? @tr("First use \"Safely remove\" on the computer. The pen then says that an update is in progress. Wait about 25 seconds. Do not turn it off.")
+                            : @tr("The pen says that an update is in progress. Wait about 25 seconds. Do not turn it off.");
+                        now: App.phase == Phase.copied;
+                    }
+                    Task {
+                        title: @tr("Connect the pen again");
+                        detail: @tr("Pen Tuner checks that the update is finished.");
+                    }
+                }
+                if App.phase == Phase.done: Text {
+                    text: App.restoring
+                        ? @tr("The pen works as Albi made it.")
+                        : @tr("The pen finished the update. Unplug it and try it with a book.");
+                    color: Theme.ink;
+                    font-size: 18px;
+                    wrap: word-wrap;
+                }
+            }
+        }
+        HorizontalLayout {
+            alignment: space-between;
+            Button {
+                text: @tr("All settings");
+                enabled: App.phase != Phase.working;
+                clicked => { App.back-to-settings(); }
+            }
+            if App.phase == Phase.failed: Button {
+                text: @tr("Try again");
+                primary: true;
+                enabled: App.pen == PenState.ready;
+                clicked => { App.install(App.restoring); }
+            }
+        }
+    }
+}
+
+component AboutPage inherits Rectangle {
+    background: Theme.panel;
+    VerticalLayout {
+        padding: 56px;
+        spacing: 16px;
+        alignment: center;
+        Heading { text: "Pen Tuner " + App.version; }
+        Text {
+            text: @tr("Pen Tuner changes how an Albi pen reacts, for children who need it. It is a private project. Albi did not make it and does not support it.");
+            color: Theme.ink;
+            font-size: 17px;
+            wrap: word-wrap;
+        }
+        Text {
+            text: @tr("You use it at your own risk. A changed pen can lose its warranty. If the pen loses power during an update, it can stop working.");
+            color: Theme.ink;
+            font-size: 17px;
+            wrap: word-wrap;
+        }
+        Text {
+            text: @tr("Licence: Mozilla Public License 2.0. Thanks to the authors of the albituzka and albi-tuzka-patch projects.");
+            color: Theme.soft;
+            font-size: 15px;
+            wrap: word-wrap;
+        }
+        HorizontalLayout { alignment: start; AboutSlint { } }
+        HorizontalLayout {
+            alignment: start;
+            Button { text: @tr("Back"); clicked => { App.close-about(); } }
+        }
+    }
+}
+
+component BarLink inherits Rectangle {
+    in property <string> text;
+    callback clicked;
+    width: label.min-width + 24px;
+    border-radius: 6px;
+    background: area.has-hover ? #ffffff26 : transparent;
+    accessible-role: button;
+    accessible-label: text;
+    accessible-action-default => { root.clicked(); }
+    focus := FocusScope {
+        key-pressed(event) => {
+            if (event.text == " " || event.text == Key.Return) {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+    }
+    area := TouchArea { mouse-cursor: pointer; clicked => { root.clicked(); } }
+    label := Text {
+        text: root.text;
+        color: #ffffff;
+        font-size: 14px;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+    }
+    Rectangle {
+        border-width: focus.has-focus ? 3px : 0px;
+        border-color: Theme.focus;
+        border-radius: 6px;
+    }
+}
+
+export component AppWindow inherits Window {
+    title: "Pen Tuner";
+    icon: @image-url("icon.svg");
+    background: #ffffff;
+    preferred-width: 1120px;
+    preferred-height: 760px;
+    min-width: 860px;
+    min-height: 500px;
+    VerticalLayout {
+        Rectangle {
+            height: 40px;
+            background: Theme.main;
+            HorizontalLayout {
+                padding: 5px;
+                padding-left: 16px;
+                spacing: 6px;
+                Text {
+                    text: "Pen Tuner";
+                    color: #ffffff;
+                    font-size: 15px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                BarLink {
+                    text: App.czech ? "English" : "Čeština";
+                    clicked => { App.switch-language(); }
+                }
+                BarLink {
+                    text: @tr("About");
+                    clicked => { App.show-about(); }
+                }
+            }
+        }
+        if App.page == Page.settings: SettingsPage { vertical-stretch: 1; }
+        if App.page == Page.install: InstallPage { vertical-stretch: 1; }
+        if App.page == Page.about: AboutPage { vertical-stretch: 1; }
+    }
+}
